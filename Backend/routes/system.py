@@ -21,6 +21,8 @@ async def health() -> dict:
         "llm": llm_status(),
         "pipeline": pipeline_status(),
         "daily_update": {"enabled": settings.ENABLE_DAILY_UPDATE, "time": settings.DAILY_UPDATE_TIME},
+        "embeddings": {"enabled": settings.EMBEDDINGS_ENABLED},
+        "eligibility_ai": {"enabled": settings.ELIGIBILITY_AI_ENABLED},
     }
 
 
