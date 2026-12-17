@@ -13,6 +13,8 @@ services:
         value: "false"
       - key: EMBEDDINGS_ENABLED
         value: "false"
+      - key: ELIGIBILITY_AI_ENABLED
+        value: "false"
       - key: HOST
         value: 0.0.0.0
       - key: CORS_ORIGINS

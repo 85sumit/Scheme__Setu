@@ -233,7 +233,7 @@ def match_schemes(profile: UserProfile, use_cache: bool = True) -> tuple[list[Sc
 
     ai_used = False
     web_cards: list[SchemeCard] = []
-    if llm_available():
+    if settings.ELIGIBILITY_AI_ENABLED and llm_available():
         try:
             web_cards = _apply_llm(profile, curated, web)
             ai_used = True

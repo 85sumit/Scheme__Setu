@@ -56,6 +56,7 @@ class Settings:
     LLM_REASONING_EFFORT: str = os.getenv("LLM_REASONING_EFFORT", "low").strip().lower()
     LLM_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.3"))
     LLM_TIMEOUT_SECONDS: int = _int("LLM_TIMEOUT_SECONDS", 45)
+    ELIGIBILITY_AI_ENABLED: bool = _bool("ELIGIBILITY_AI_ENABLED", True)
 
     # ---------- embeddings ----------
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2").strip()
