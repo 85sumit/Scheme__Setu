@@ -13,14 +13,12 @@ from contextlib import asynccontextmanager
 
 import uvicorn
 from fastapi import FastAPI
-from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from config import settings
 from DB.database import init_db
 from routes import auth, chat, service, system
-from Services.rag import ensure_seeded
 from Services.rag.qdrant_store import close as close_qdrant
 from Services.scheduler import start_daily_update
 
@@ -31,10 +29,6 @@ log = logging.getLogger("schemesetu")
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
-    # first start (or edited seed file): index the curated catalogue before serving
-    result = await run_in_threadpool(ensure_seeded)
-    if result:
-        log.info("Curated catalogue indexed: %s", result)
     daily_task = start_daily_update()  # dailyUpdate
     yield
     if daily_task:

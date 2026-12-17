@@ -11,6 +11,8 @@ services:
         value: openai/gpt-oss-120b
       - key: ENABLE_DAILY_UPDATE
         value: "false"
+      - key: EMBEDDINGS_ENABLED
+        value: "false"
       - key: HOST
         value: 0.0.0.0
       - key: CORS_ORIGINS

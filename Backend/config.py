@@ -59,6 +59,7 @@ class Settings:
 
     # ---------- embeddings ----------
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2").strip()
+    EMBEDDINGS_ENABLED: bool = _bool("EMBEDDINGS_ENABLED", True)
 
     # ---------- vector DB (Qdrant) ----------
     # Leave QDRANT_URL empty to run Qdrant embedded on disk (no server needed).

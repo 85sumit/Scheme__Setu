@@ -34,6 +34,8 @@ def retreive(
     kind: Optional[str] = None,
 ) -> list[dict]:
     """Return the top_k most similar chunks as dicts: {"score", "text", **payload}."""
+    if not settings.EMBEDDINGS_ENABLED:
+        return []
     client = get_client()
     collection = settings.QDRANT_COLLECTION
     vector = embed_query(inputData)
