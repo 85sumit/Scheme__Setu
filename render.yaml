@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: schemesetu-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_APIKEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: ENABLE_DAILY_UPDATE
+        value: "false"
+      - key: HOST
+        value: 0.0.0.0
+      - key: CORS_ORIGINS
+        value: https://schemesetu-kohl.vercel.app,https://schemesetu-sumits-projects-ea47f21f.vercel.app
