@@ -56,11 +56,11 @@ class Settings:
     LLM_REASONING_EFFORT: str = os.getenv("LLM_REASONING_EFFORT", "low").strip().lower()
     LLM_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.3"))
     LLM_TIMEOUT_SECONDS: int = _int("LLM_TIMEOUT_SECONDS", 45)
-    ELIGIBILITY_AI_ENABLED: bool = _bool("ELIGIBILITY_AI_ENABLED", True)
+    ELIGIBILITY_AI_ENABLED: bool = _bool("ELIGIBILITY_AI_ENABLED", False)
 
     # ---------- embeddings ----------
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2").strip()
-    EMBEDDINGS_ENABLED: bool = _bool("EMBEDDINGS_ENABLED", True)
+    EMBEDDINGS_ENABLED: bool = _bool("EMBEDDINGS_ENABLED", False)
 
     # ---------- vector DB (Qdrant) ----------
     # Leave QDRANT_URL empty to run Qdrant embedded on disk (no server needed).
